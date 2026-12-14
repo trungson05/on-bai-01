@@ -1,0 +1,71 @@
+@model on_bai_01.Models.ProductInPageViewModel
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Index</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<form asp-action="Index" method="get">
+    <input name="searchString" type="text" value="@ViewBag.searchString" />
+    <button type="submit">Tim</button>
+    <a asp-action="Index">Tat ca</a>
+</form>
+<a asp-action="Index" asp-route-sortOder="tang_dan">Sap xep tang dan(a-z)</a>
+<a asp-action="Index" asp-route-sortOder="giam_dan">Sap xep giam dan(za)</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+               Name
+            </th>
+            <th>
+               Price
+            </th>
+            <th>
+                CategoryId
+            </th>
+            <th>
+               Category
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.Products) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Price)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.CategoryId)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Category)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+<div>
+    Trang:
+    @for(int i=1;i<=Model.TotalPages;i++)
+    {
+        <a asp-action="Index" 
+        asp-route-page="@i"
+        asp-route-searchString="@Model.SearchString"
+        asp-route-sortOder="@Model.SortOrder"   
+        >[Trang @i]</a>
+    }
+</div>
